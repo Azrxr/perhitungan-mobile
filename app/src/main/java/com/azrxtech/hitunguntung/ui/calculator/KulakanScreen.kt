@@ -71,19 +71,20 @@ fun KulakanScreen(
     var isPersen by remember { mutableStateOf(true) }
     var targetKeuntungan by remember { mutableStateOf("15") }
 
-    val qtyDus = jumlahDus.toIntOrNull() ?: 0
-    val qtyIsiPerDus = isiPerDus.toIntOrNull() ?: 0
-    val tBeli = totalHargaBeli.toDoubleOrNull() ?: ((hargaPerDus.toDoubleOrNull() ?: 0.0) * qtyDus)
-    val tOngkir = ongkir.toDoubleOrNull() ?: 0.0
-    val tParkir = parkir.toDoubleOrNull() ?: 0.0
-    val tUntungInput = targetKeuntungan.toDoubleOrNull() ?: 0.0
-
-    val totalModal = tBeli + tOngkir + tParkir
-    val hppPerDus = if (qtyDus > 0) totalModal / qtyDus else 0.0
-    val hppPerPcs = if (qtyIsiPerDus > 0) hppPerDus / qtyIsiPerDus else 0.0
-    val targetUntungTotal = if (isPersen) totalModal * (tUntungInput / 100) else tUntungInput
-    val hargaJualDus = hppPerDus + (if (qtyDus > 0) targetUntungTotal / qtyDus else 0.0)
-    val hargaJualPcs = hppPerPcs + (if (qtyDus > 0 && qtyIsiPerDus > 0) targetUntungTotal / (qtyDus * qtyIsiPerDus) else 0.0)
+    val hargaMotor = jumlahDus.toDoubleOrNull() ?: 0.0
+    val uangMuka = isiPerDus.toDoubleOrNull() ?: 0.0
+    val bungaTahunan = totalHargaBeli.toDoubleOrNull() ?: 0.0
+    val tenorBulan = hargaPerDus.toIntOrNull() ?: 0
+    val pokokKredit = (hargaMotor - uangMuka).coerceAtLeast(0.0)
+    val bungaTotal = pokokKredit * (bungaTahunan / 100.0) * (tenorBulan / 12.0)
+    val totalPembayaran = pokokKredit + bungaTotal
+    val cicilanBulanan = if (tenorBulan > 0) totalPembayaran / tenorBulan else 0.0
+    val totalModal = totalPembayaran + uangMuka
+    val hppPerDus = cicilanBulanan
+    val hppPerPcs = bungaTotal
+    val targetUntungTotal = bungaTotal
+    val hargaJualDus = totalPembayaran
+    val hargaJualPcs = cicilanBulanan
 
     Column(
         modifier = Modifier
@@ -98,19 +99,19 @@ fun KulakanScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         InputCardContainer(icon = Icons.Rounded.Inventory, title = "Data Barang") {
-            Text("Nama Barang", fontSize = 12.sp, color = color.onSurfaceVariant)
+            Text("Nama Motor", fontSize = 12.sp, color = color.onSurfaceVariant)
             Spacer(modifier = Modifier.height(4.dp))
             KulakanTextField(
                 value = namaBarang,
                 onValueChange = { newValue -> namaBarang = newValue },
-                placeholder = "Contoh: Kopi Sachet Premium"
+                placeholder = "Contoh: TIGER 700 Sport"
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Jumlah Dus", fontSize = 12.sp, color = color.onSurfaceVariant)
+                    Text("Harga Motor", fontSize = 12.sp, color = color.onSurfaceVariant)
                     Spacer(modifier = Modifier.height(4.dp))
                     KulakanTextField(
                         value = jumlahDus,
@@ -121,13 +122,13 @@ fun KulakanScreen(
                     )
                 }
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Isi per Dus", fontSize = 12.sp, color = color.onSurfaceVariant)
+                    Text("Uang Muka", fontSize = 12.sp, color = color.onSurfaceVariant)
                     Spacer(modifier = Modifier.height(4.dp))
                     KulakanTextField(
                         value = isiPerDus,
                         onValueChange = { newValue -> isiPerDus = newValue.filter { it.isDigit() } },
                         placeholder = "0",
-                        suffix = "PCS",
+                        suffix = "Rp",
                         keyboardType = KeyboardType.Number,
                         visualTransformation = RibuanVisualTransformation()
                     )
@@ -138,7 +139,7 @@ fun KulakanScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         InputCardContainer(icon = Icons.Rounded.Payments, title = "Pembelian") {
-            Text("Total Harga Beli (Semua Dus)", fontSize = 12.sp, color = color.onSurfaceVariant)
+            Text("Bunga per Tahun (%)", fontSize = 12.sp, color = color.onSurfaceVariant)
             Spacer(modifier = Modifier.height(4.dp))
             KulakanTextField(
                 value = totalHargaBeli,
@@ -147,14 +148,14 @@ fun KulakanScreen(
                     hargaPerDus = ""
                 },
                 placeholder = "0",
-                prefix = "Rp",
+                prefix = "",
                 keyboardType = KeyboardType.Number,
                 visualTransformation = RibuanVisualTransformation()
             )
 
-            DividerWithText(text = "ATAU MASUKKAN")
+            DividerWithText(text = "TENOR KREDIT")
 
-            Text("Harga per Dus", fontSize = 12.sp, color = color.onSurfaceVariant)
+            Text("Tenor (bulan)", fontSize = 12.sp, color = color.onSurfaceVariant)
             Spacer(modifier = Modifier.height(4.dp))
             KulakanTextField(
                 value = hargaPerDus,
@@ -163,7 +164,7 @@ fun KulakanScreen(
                     totalHargaBeli = ""
                 },
                 placeholder = "0",
-                prefix = "Rp",
+                prefix = "",
                 keyboardType = KeyboardType.Number,
                 visualTransformation = RibuanVisualTransformation()
             )
@@ -233,7 +234,9 @@ fun KulakanScreen(
             🧾 Kalkulator Kulakan
             
             Barang: ${namaBarang.ifEmpty { "-" }}
-            Jumlah: $qtyDus Dus (${qtyDus * qtyIsiPerDus} pcs)
+            Harga motor: ${formatRupiah(hargaMotor)}
+            Uang muka: ${formatRupiah(uangMuka)}
+            Tenor: $tenorBulan bulan
             
             💰 Modal:
             Total: ${formatRupiah(totalModal)}
@@ -275,7 +278,7 @@ fun KulakanScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Dihitung otomatis berdasarkan Standar Akuntansi Dagang Mikro.",
+            text = "Estimasi berdasarkan metode bunga sederhana. Cek penawaran resmi dealer sebelum membeli.",
             fontSize = 10.sp,
             color = color.onSurfaceVariant,
             textAlign = TextAlign.Center,

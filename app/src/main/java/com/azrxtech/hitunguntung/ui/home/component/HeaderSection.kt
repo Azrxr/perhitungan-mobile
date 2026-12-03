@@ -17,7 +17,7 @@ import com.azrxtech.hitunguntung.ui.theme.HitungUntungTheme
 fun HeaderSection() {
     Column {
         Text(
-            text = "Presisi Finansial\nuntuk Dagang.",
+            text = "Rencanakan Kredit\nMotor dengan Tenang.",
             fontSize = 32.sp,
             lineHeight = 40.sp,
             fontWeight = FontWeight.ExtraBold,
@@ -27,7 +27,7 @@ fun HeaderSection() {
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = "Hitung kulakan, margin, dan diskon dengan akurasi maksimal dalam satu dasbor cerdas.",
+            text = "Simulasikan cicilan, uang muka, dan total biaya motor sebelum mengambil keputusan.",
             fontSize = 15.sp,
             lineHeight = 24.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant

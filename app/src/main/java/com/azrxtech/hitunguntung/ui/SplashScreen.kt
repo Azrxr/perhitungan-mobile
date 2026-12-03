@@ -45,7 +45,7 @@ fun SplashScreen(
     val alphaAnimation = remember { Animatable(0f) }   // Mulai dari transparan (tidak terlihat)
 
     // Warna Background Utama (Dark Green)
-    val splashBackground = Color(0xFF004D40)
+    val splashBackground = Color(0xFF1D1B20)
 
     // Warna Lingkaran Ikon (Lebih terang sedikit dari background)
     val iconBackground = Color.White.copy(alpha = 0.15f)
@@ -100,7 +100,7 @@ fun SplashScreen(
                     .background(iconBackground)
             ) {
                 Image(
-                    painter = painterResource(id = com.azrxtech.hitunguntung.R.drawable.ic_brand),
+                    painter = painterResource(id = R.drawable.ic_brand),
                     contentDescription = "Logo Aplikasi",
                     Modifier.size(48.dp)
                 )
@@ -127,7 +127,7 @@ fun SplashScreen(
                 .alpha(alphaAnimation.value) // Teks bawah ikut efek fade-in
         ) {
             Text(
-                text = "PRESISI DALAM SETIAP TRANSAKSI.",
+                text = "BIKIN RENCANA, BUKAN SEKADAR ANGKA.",
                 color = Color.White.copy(alpha = 0.7f),
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,

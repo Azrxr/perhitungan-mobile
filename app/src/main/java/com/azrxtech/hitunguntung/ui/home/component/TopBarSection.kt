@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.azrxtech.hitunguntung.R
 import com.azrxtech.hitunguntung.ui.theme.HitungUntungTheme
 
 @Composable
@@ -29,7 +30,7 @@ fun TopBarSection() {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)
     ) {
         Image(
-            painter = painterResource(id = com.azrxtech.hitunguntung.R.drawable.ic_brand),
+            painter = painterResource(id = R.drawable.ic_brand),
             contentDescription = "Logo Aplikasi",
             Modifier.size(32.dp)
         )
@@ -37,7 +38,7 @@ fun TopBarSection() {
         Spacer(modifier = Modifier.width(12.dp))
 
         Text(
-            text = "Kalkulator Warung",
+            text = "TIGER700",
             color = MaterialTheme.colorScheme.primary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold

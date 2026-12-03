@@ -57,8 +57,8 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         StandardMenuCard(
-            title = "Kalkulator Margin",
-            subtitle = "Tentukan harga jual ideal untuk keuntungan maksimal.",
+            title = "Simulasi Cicilan",
+            subtitle = "Lihat estimasi angsuran motor sesuai tenor dan uang muka.",
             iconBgColor = colorScheme.secondaryContainer,
             iconContent = {
                 Text(
@@ -74,8 +74,8 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         StandardMenuCard(
-            title = "Kalkulator Diskon",
-            subtitle = "Simulasi promo bertingkat dan diskon kupon pelanggan.",
+            title = "Perbandingan Tenor",
+            subtitle = "Bandingkan pilihan tenor agar cicilan tetap nyaman.",
             iconBgColor = colorScheme.tertiaryContainer,
             iconContent = {
                 Icon(
@@ -90,8 +90,8 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         HorizontalMenuCard(
-            title = "Kalkulator Kembalian",
-            subtitle = "Hitung uang kembalian kasir dengan cepat dan hindari kesalahan transaksi harian.",
+            title = "Biaya Kepemilikan",
+            subtitle = "Perkirakan total pembayaran dan biaya tambahan motor.",
             iconBgColor = colorScheme.primaryContainer,
             iconContent = {
                 Icon(

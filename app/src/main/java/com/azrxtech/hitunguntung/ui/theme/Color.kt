@@ -5,39 +5,39 @@ import androidx.compose.ui.graphics.Color
 // LIGHT THEME COLORS
 // ==========================================
 // Primary sedikit dicerahkan agar lebih segar, tapi tetap hijau profesional
-val PrimaryLight = Color(0xFF006B56)
+val PrimaryLight = Color(0xFFB3261E)
 val OnPrimaryLight = Color(0xFFFFFFFF)
-val PrimaryContainerLight = Color(0xFF7DF8D6)
-val OnPrimaryContainerLight = Color(0xFF002018)
+val PrimaryContainerLight = Color(0xFFFFDAD6)
+val OnPrimaryContainerLight = Color(0xFF410002)
 
-val SecondaryLight = Color(0xFF4A635D)
+val SecondaryLight = Color(0xFF5F5F66)
 val OnSecondaryLight = Color(0xFFFFFFFF)
-val SecondaryContainerLight = Color(0xFFCCE8E0)
-val OnSecondaryContainerLight = Color(0xFF05201A)
+val SecondaryContainerLight = Color(0xFFE8E7ED)
+val OnSecondaryContainerLight = Color(0xFF1B1B1F)
 
-val TertiaryLight = Color(0xFF8B4A38)
+val TertiaryLight = Color(0xFF7A5900)
 val OnTertiaryLight = Color(0xFFFFFFFF)
-val TertiaryContainerLight = Color(0xFFFFDBD1)
-val OnTertiaryContainerLight = Color(0xFF360F04)
+val TertiaryContainerLight = Color(0xFFFFDEA0)
+val OnTertiaryContainerLight = Color(0xFF261A00)
 
 // Background & Surface diberi sedikit tint hijau sangat pudar (bukan putih murni) agar harmoni
-val BackgroundLight = Color(0xFFFBFDF9)
+val BackgroundLight = Color(0xFFFFFBFF)
 val OnBackgroundLight = Color(0xFF191C1A)
-val SurfaceLight = Color(0xFFFBFDF9)
+val SurfaceLight = Color(0xFFFFFBFF)
 val OnSurfaceLight = Color(0xFF191C1A)
 
 // Warna untuk Card / Form Input agar kontras dengan Background
-val SurfaceVariantLight = Color(0xFFDBE5E0)
-val OnSurfaceVariantLight = Color(0xFF3F4945)
-val NeutralOutlineLight = Color(0xFF6F7975)
+val SurfaceVariantLight = Color(0xFFE5E1E6)
+val OnSurfaceVariantLight = Color(0xFF48464D)
+val NeutralOutlineLight = Color(0xFF79747E)
 
 // ==========================================
 // DARK THEME COLORS
 // ==========================================
-val PrimaryDark = Color(0xFF5DDBBA)
-val OnPrimaryDark = Color(0xFF00382C)
-val PrimaryContainerDark = Color(0xFF005140)
-val OnPrimaryContainerDark = Color(0xFF7DF8D6)
+val PrimaryDark = Color(0xFFFFB4AB)
+val OnPrimaryDark = Color(0xFF690005)
+val PrimaryContainerDark = Color(0xFF93000A)
+val OnPrimaryContainerDark = Color(0xFFFFDAD6)
 
 val SecondaryDark = Color(0xFFB1CCC4)
 val OnSecondaryDark = Color(0xFF1C352F)

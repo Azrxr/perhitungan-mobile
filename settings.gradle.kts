@@ -20,6 +20,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Kalkulator Warung"
+rootProject.name = "TIGER700 - Hitung Kredit Motor"
 include(":app")
  

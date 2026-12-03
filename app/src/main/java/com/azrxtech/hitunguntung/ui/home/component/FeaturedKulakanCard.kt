@@ -60,7 +60,7 @@ fun FeaturedKulakanCard(onClick: () -> Unit) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "Kalkulator Kulakan",
+                text = "Kalkulator Kredit Motor",
                 color = colorScheme.onPrimary,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
@@ -69,7 +69,7 @@ fun FeaturedKulakanCard(onClick: () -> Unit) {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Optimalkan stok barang dengan kalkulasi harga grosir dan biaya logistik terpadu.",
+                text = "Masukkan harga motor, uang muka, bunga, dan tenor untuk mendapatkan gambaran cicilan.",
                 color = colorScheme.onPrimary.copy(alpha = 0.85f),
                 fontSize = 14.sp,
                 lineHeight = 22.sp
@@ -88,7 +88,7 @@ fun FeaturedKulakanCard(onClick: () -> Unit) {
                 modifier = Modifier.height(48.dp)
             ) {
                 Text(
-                    text = "MULAI HITUNG",
+                    text = "MULAI SIMULASI",
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                     letterSpacing = 1.sp
